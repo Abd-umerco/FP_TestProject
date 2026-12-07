@@ -1,0 +1,41 @@
+interface flowpilot.demo
+
+service StringConcat (
+    input {
+        String a;
+        String b;
+    }
+    output {
+        String result;
+    }
+) {
+    INVOKE pub.string:concat {
+        comment: "Concatenates input strings a and b via pub.string:concat and maps the result, then drops the now-unneeded intermediate pipeline variables"
+        input {
+            mapSource {
+                String a;
+                String b;
+            }
+            mapTarget {
+                String inString1;
+                String inString2;
+            }
+            copy a -> inString1;
+            copy b -> inString2;
+        }
+        output {
+            mapSource {
+                String `value`;
+            }
+            mapTarget {
+                String result;
+            }
+            copy `value` -> result;
+            drop `value`;
+            drop inString1;
+            drop inString2;
+            drop a;
+            drop b;
+        }
+    }
+}
