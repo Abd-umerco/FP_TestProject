@@ -1,4 +1,4 @@
-interface flowpilot.demo
+interface project.fp_test.integrations
 
 service StringConcat (
     input {
